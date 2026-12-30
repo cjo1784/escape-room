@@ -49,14 +49,28 @@
             <p class="step">탈출 성공</p>
             <h2>문이 열렸다!</h2>
             <p>걸린 시간 <strong id="result"></strong></p>
-            <button type="button" id="retry">다시 도전</button>
+            <form id="rank-form" class="answer" autocomplete="off">
+              <input id="nickname" type="text" maxlength="10" aria-label="별명" placeholder="별명(10자까지)">
+              <button type="submit" id="rank-send">순위에 올리기</button>
+            </form>
+            <p class="notice">누구나 볼 수 있으니 이름과 학번은 쓰지 마세요.</p>
+            <p class="message" id="rank-message" role="status"></p>
+            <button type="button" id="retry" class="plain">다시 도전</button>
           </div>
         </div>
       </section>
     </div>
+
+    <section class="ranking">
+      <h2>빠른 탈출 순위</h2>
+      <ol id="ranking"></ol>
+      <p class="notice" id="ranking-empty"></p>
+    </section>
   </main>
 
   <script src="js/problems.js"></script>
+  <script src="js/config.js"></script>
   <script src="js/game.js"></script>
+  <script src="js/ranking.js"></script>
 </body>
 </html>

@@ -4,5 +4,7 @@
 
 - 문제 바꾸기: `js/problems.js`
 - 게임 진행: `js/game.js`
+- 순위판: `js/ranking.js`, 웹 앱 주소는 `js/config.js`
+- 구글 시트에 붙여 넣을 코드: `gas/Code.gs`
 
 정답이 공개된 코드에 들어 있으므로 평가에는 쓰지 않습니다.
