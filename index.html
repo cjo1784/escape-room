@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>잠긴 컴퓨터실 탈출</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="room">
+    <header class="top">
+      <h1>잠긴 컴퓨터실 탈출</h1>
+      <p class="timer" aria-label="걸린 시간"><span id="timer">00:00</span></p>
+    </header>
+
+    <div class="stage">
+      <section class="door-area" aria-label="출입문">
+        <div class="exit" id="exit">EXIT</div>
+        <div class="doorway">
+          <div class="door" id="door">
+            <ul class="locks" id="locks"></ul>
+            <span class="handle"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="monitor" id="monitor">
+        <div class="screen">
+          <div id="start-screen">
+            <p class="step">금요일 오후 6시</p>
+            <h2>컴퓨터실 문이 잠겼다</h2>
+            <p>과제를 하다 잠든 사이 모두 집에 갔다. 출입문에는 전자 자물쇠 세 개가 걸려 있고, 켜진 컴퓨터는 한 대뿐이다. 화면의 문제를 풀어 자물쇠를 열어 보자.</p>
+            <button type="button" id="start">탈출 시작</button>
+          </div>
+
+          <form id="problem-screen" autocomplete="off" hidden>
+            <p class="step" id="step"></p>
+            <h2 id="title"></h2>
+            <p id="text"></p>
+            <pre id="clue"></pre>
+            <div class="answer">
+              <input id="answer" type="text" maxlength="20" aria-label="정답" placeholder="정답 입력">
+              <button type="submit">자물쇠 열기</button>
+            </div>
+            <p class="message" id="message" role="status"></p>
+          </form>
+
+          <div id="end-screen" hidden>
+            <p class="step">탈출 성공</p>
+            <h2>문이 열렸다!</h2>
+            <p>걸린 시간 <strong id="result"></strong></p>
+            <button type="button" id="retry">다시 도전</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/problems.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

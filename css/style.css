@@ -1,0 +1,107 @@
+:root {
+  --wall: #16203a;
+  --floor: #0d1427;
+  --line: #33456f;
+  --paper: #eef3ff;
+  --muted: #a9b8dc;
+  --screen: #07150f;
+  --code: #8df0b4;
+  --amber: #ffc14d;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(var(--wall) 0 72%, var(--floor) 72%);
+  background-attachment: fixed;
+  color: var(--paper);
+  font: 17px/1.65 "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.room { max-width: 980px; margin: 0 auto; padding: 22px 20px 48px; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 18px; }
+h1 { margin: 0; font-size: 28px; line-height: 1.3; }
+h2 { margin: 2px 0 8px; font-size: 24px; line-height: 1.35; }
+p { margin: 0 0 14px; }
+
+.timer {
+  margin: 0; padding: 4px 16px; border-radius: 8px; background: #000;
+  color: #ff6b57; font: 700 28px/1.3 Consolas, monospace; letter-spacing: 2px;
+}
+
+.stage { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 34px; align-items: end; }
+
+/* 출입문 */
+.door-area { text-align: center; }
+.exit {
+  display: inline-block; margin-bottom: 10px; padding: 2px 18px; border-radius: 5px;
+  background: #22304f; color: #60719c; font-weight: 700; letter-spacing: 3px;
+}
+.exit.on { background: #17b26a; color: #fff; box-shadow: 0 0 26px #17b26a; }
+.doorway { height: 390px; border: 10px solid #46597f; border-bottom: 0; background: linear-gradient(#ffe9b0, #ffc766); perspective: 900px; }
+.door {
+  position: relative; height: 100%; display: grid; place-items: center;
+  background: #6d7f9f; box-shadow: inset 0 0 0 10px #5e7090;
+  transform-origin: left; transition: transform 1.2s ease-in-out;
+}
+.door.open { transform: rotateY(-72deg); }
+.locks { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+.lock {
+  width: 76px; height: 76px; display: grid; place-items: center; border-radius: 14px;
+  background: #2a3757; border: 3px solid #b8453a; font-size: 36px; line-height: 1;
+}
+.lock.open { border-color: #2ed184; background: #14503a; }
+.handle { position: absolute; right: 18px; top: 50%; width: 12px; height: 56px; border-radius: 6px; background: #d9e0ee; }
+
+/* 컴퓨터 화면 */
+.monitor { padding: 16px; border-radius: 16px; background: #2b3448; border: 1px solid var(--line); }
+.screen { min-height: 392px; padding: 26px 28px; border-radius: 8px; background: var(--screen); display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; }
+.step { margin: 0; color: var(--amber); font-weight: 700; }
+pre {
+  margin: 0 0 18px; padding: 14px 18px; border-radius: 8px; background: #0f2a1e;
+  color: var(--code); font: 700 19px/1.6 Consolas, "D2Coding", monospace; white-space: pre-wrap;
+}
+
+button {
+  min-height: 48px; padding: 8px 22px; border: 0; border-radius: 8px;
+  background: var(--amber); color: #2a1c00; font: inherit; font-weight: 700; cursor: pointer;
+}
+button:hover { background: #ffd27f; }
+button:disabled { opacity: .55; cursor: default; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+.answer { display: flex; gap: 10px; }
+input {
+  flex: 1; min-width: 0; min-height: 48px; padding: 8px 14px; border: 2px solid #3c7558; border-radius: 8px;
+  background: #fff; color: #10203a; font: inherit; font-weight: 700;
+}
+.message { min-height: 28px; margin: 10px 0 0; color: #ff9d8f; font-weight: 700; }
+#result { color: var(--amber); font-size: 30px; margin-left: 8px; }
+
+.shake { animation: shake .4s; }
+@keyframes shake { 20%, 60% { transform: translateX(-10px); } 40%, 80% { transform: translateX(10px); } }
+
+@media (max-width: 720px) {
+  .room { padding: 16px 14px 36px; }
+  h1 { font-size: 22px; }
+  h2 { font-size: 21px; }
+  .timer { font-size: 22px; padding: 4px 10px; }
+  .stage { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .exit { display: none; }
+  .doorway { height: 104px; border-width: 6px 6px 0; overflow: hidden; }
+  .handle { display: none; }
+  .door { box-shadow: inset 0 0 0 5px #5e7090; }
+  .locks { grid-auto-flow: column; }
+  .lock { width: 60px; height: 60px; font-size: 28px; }
+  .monitor { padding: 10px; }
+  .screen { min-height: 0; padding: 20px 18px; }
+  .answer { flex-direction: column; }
+  input { flex: none; }
+}
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
