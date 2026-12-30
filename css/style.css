@@ -122,3 +122,6 @@ input {
 }
 
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* 되돌리기 실습: 화면을 일부러 뒤집음 */
+.room { transform: rotate(180deg); }
