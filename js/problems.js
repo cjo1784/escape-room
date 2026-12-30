@@ -5,18 +5,21 @@ const PROBLEMS = [
     title: "천장의 전등",
     text: "전등 네 개가 켜짐, 꺼짐, 켜짐, 켜짐이다. 켜짐은 1, 꺼짐은 0이다. 이 이진수를 십진수로 바꾸면?",
     clue: "● ○ ● ●   →   1 0 1 1",
-    answer: ["11"]
+    answer: ["11"],
+    hint: "왼쪽부터 각 자리는 8, 4, 2, 1을 뜻한다. 1인 자리만 더한다."
   },
   {
     title: "멈춘 프로그램",
     text: "화면에 파이썬 코드가 남아 있다. 실행하면 무엇이 출력될까?",
     clue: "total = 0\nfor i in range(1, 5):\n    total = total + i\nprint(total)",
-    answer: ["10"]
+    answer: ["10"],
+    hint: "range(1, 5)는 1, 2, 3, 4까지다. 5는 들어가지 않는다."
   },
   {
     title: "칠판의 암호",
     text: "알파벳을 세 글자씩 뒤로 밀어 쓴 암호다. 원래 낱말은? (A는 D로, B는 E로 바뀌었다.)",
     clue: "F R G H",
-    answer: ["CODE", "코드"]
+    answer: ["CODE", "코드"],
+    hint: "암호의 글자를 세 글자씩 앞으로 당긴다. F의 세 글자 앞은 C다."
   }
 ];

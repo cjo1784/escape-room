@@ -4,6 +4,8 @@ const $ = function (id) { return document.getElementById(id); };
 let current = 0;      // 지금 푸는 문제 번호(0부터)
 let startedAt = 0;    // 시작한 시각
 let timerId = null;
+let penalty = 0;      // 힌트를 봐서 더해진 시간(초)
+const HINT_SECONDS = 30;
 
 function drawLocks() {
   $("locks").replaceChildren(...PROBLEMS.map(function (problem, index) {
@@ -23,7 +25,7 @@ function show(name) {
 }
 
 function seconds() {
-  return Math.floor((Date.now() - startedAt) / 1000);
+  return Math.floor((Date.now() - startedAt) / 1000) + penalty;
 }
 
 function clock(value) {
@@ -38,11 +40,14 @@ function showProblem() {
   $("clue").textContent = problem.clue;
   $("answer").value = "";
   $("message").textContent = "";
+  $("message").className = "message";
+  $("hint").disabled = false;
   $("answer").focus();
 }
 
 function start() {
   current = 0;
+  penalty = 0;
   startedAt = Date.now();
   $("door").classList.remove("open");
   $("exit").classList.remove("on");
@@ -79,12 +84,21 @@ $("problem-screen").addEventListener("submit", function (event) {
     if (current === PROBLEMS.length) finish();
     else showProblem();
   } else {
+    $("message").className = "message";
     $("message").textContent = "덜컹! 자물쇠가 열리지 않는다.";
     $("monitor").classList.remove("shake");
     void $("monitor").offsetWidth;  // 흔들림을 처음부터 다시 재생
     $("monitor").classList.add("shake");
     $("answer").select();
   }
+});
+
+$("hint").addEventListener("click", function () {
+  penalty += HINT_SECONDS;
+  $("hint").disabled = true;
+  $("message").className = "message hint";
+  $("message").textContent = "힌트: " + PROBLEMS[current].hint;
+  $("answer").focus();
 });
 
 $("start").addEventListener("click", start);
